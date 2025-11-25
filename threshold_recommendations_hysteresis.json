@@ -1,0 +1,65 @@
+{
+  "analysis_date": "2025-11-11T12:16:14.418014",
+  "method": "power_distribution_with_hysteresis",
+  "hysteresis_thresholds": {
+    "boiler": {
+      "off_threshold": 888.3,
+      "on_threshold": 380.7,
+      "on_ratio": 0.09601833550855281,
+      "hysteresis_gap": 507.59999999999997,
+      "avg_power": 1263.0092827004219,
+      "median_power": 1269.0
+    },
+    "fridge": {
+      "off_threshold": 84.69999999999999,
+      "on_threshold": 36.3,
+      "on_ratio": 0.6579019501708606,
+      "hysteresis_gap": 48.39999999999999,
+      "avg_power": 121.50007458408585,
+      "median_power": 121.0
+    },
+    "hob": {
+      "off_threshold": 698.5999999999999,
+      "on_threshold": 299.4,
+      "on_ratio": 0.008152008774189068,
+      "hysteresis_gap": 399.19999999999993,
+      "avg_power": 865.6123535676252,
+      "median_power": 998.0
+    },
+    "hob_2": {
+      "off_threshold": 723.8,
+      "on_threshold": 310.2,
+      "on_ratio": 0.023333207932654046,
+      "hysteresis_gap": 413.59999999999997,
+      "avg_power": 839.4869155401216,
+      "median_power": 1034.0
+    },
+    "oven": {
+      "off_threshold": 1038.8,
+      "on_threshold": 445.2,
+      "on_ratio": 0.008155174566827602,
+      "hysteresis_gap": 593.5999999999999,
+      "avg_power": 1373.1981361426256,
+      "median_power": 1484.0
+    },
+    "washing_machine": {
+      "off_threshold": 64.39999999999999,
+      "on_threshold": 27.599999999999998,
+      "on_ratio": 0.4232891280656917,
+      "hysteresis_gap": 36.8,
+      "avg_power": 162.0989262789912,
+      "median_power": 92.0
+    }
+  },
+  "usage_guide": {
+    "description": "Hysteresis thresholds prevent flickering with two different thresholds",
+    "when_off": "Turn ON if power > on_threshold (LOWER value)",
+    "when_on": "Turn OFF if power < off_threshold (HIGHER value)",
+    "example": {
+      "appliance": "fridge",
+      "on_threshold": 0.3,
+      "off_threshold": 0.5,
+      "description": "Currently OFF: turn ON if power > 0.3. Currently ON: turn OFF if power < 0.5"
+    }
+  }
+}

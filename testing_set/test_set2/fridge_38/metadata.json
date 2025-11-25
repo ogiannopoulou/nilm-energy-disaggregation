@@ -1,0 +1,21 @@
+{
+    "id": 5,
+    "owner_id": 3,
+    "province": "rm",
+    "town": "rome",
+    "location": "torrino",
+    "notes": "main apartment",
+    "r.id": 38,
+    "unit_id": 5,
+    "box_id": "9C9E6E0375C8",
+    "type": "current",
+    "start_date": "2025-06-01 00:00:00",
+    "end_date": "2025-06-30 00:00:00",
+    "class": "fridge",
+    "monitored": 1,
+    "in_dataset": 1,
+    "o.id": 3,
+    "name": "alessia",
+    "surname": "lucentini",
+    "mail": "alessia@itslitbox.com"
+}

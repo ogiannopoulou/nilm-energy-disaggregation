@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data files (large CSV and numpy arrays)
+*.csv
+*.npy
+merged_*.csv
+processed_data/
+model_arrays/
+
+# Model files (too large for git)
+models/*.h5
+models/*.weights.h5
+models/*.keras
+
+# Keep model directory structure but ignore weights
+!models/.gitkeep
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Synthetic data outputs
+synthetic_data/
+synthetic_analysis/
+synthetic_quality_analysis/
+
+# Test outputs
+testing_results/
+plots/
+
+# Temporary files
+*.tmp
+*.bak
+.cache/
