@@ -4,16 +4,9 @@ A deep learning-based Non-Intrusive Load Monitoring (NILM) system for appliance-
 
 ## 🎯 Project Overview
 
-This project implements a state-of-the-art NILM system that can identify individual appliance energy consumption from aggregate household power readings. The system uses a Seq2Point Convolutional Neural Network trained on real and synthetic data.
+This project implements a  NILM system that can identify individual appliance energy consumption from aggregate household power readings. The system uses a Seq2Point Convolutional Neural Network trained on real and synthetic data.
 
-### Key Features
 
-- ✅ **Seq2Point CNN Architecture**: 4-layer convolutional network with batch normalization
-- ✅ **Multi-appliance Detection**: Simultaneously detects 6 appliances (boiler, washing machine, hob, oven, fridge, hob_2)
-- ✅ **Synthetic Data Generation**: Augments training data with realistic synthetic samples
-- ✅ **Hysteresis-based Labeling**: Prevents flickering in appliance state detection
-- ✅ **7-Day Training Window**: Uses one full consecutive week of training data
-- ✅ **Google Colab Support**: Train on free GPUs with provided notebook
 
 ## 📁 Project Structure
 
@@ -75,33 +68,7 @@ python e_seq2point_training.py --mode augmented
 
 # Step 5: Test the model
 python f_seq2point_testing.py
-```
 
-### Training on Google Colab (Recommended)
-
-For faster training with free GPUs:
-
-1. Upload `NILM_Training_Colab.ipynb` to [Google Colab](https://colab.research.google.com)
-2. Enable GPU: `Runtime → Change runtime type → GPU`
-3. Upload your preprocessed `.npy` files from `model_arrays/`
-4. Run all cells
-
-**Training time comparison:**
-- CPU (laptop): ~2-3 hours
-- GPU (Colab T4): ~10-20 minutes ⚡
-
-## 📊 Model Architecture
-
-The Seq2Point model uses:
-- **Input**: 299-second sliding window of aggregate power
-- **4 Conv1D layers** with increasing filters: [24, 40, 64, 80]
-- **Kernel sizes**: [11, 9, 7, 5] for multi-scale feature extraction
-- **Batch Normalization** after each conv layer
-- **Dropout**: Progressive (0.1, 0.15, 0.2, 0.2)
-- **Dense layer**: 384 units
-- **Output**: 6 sigmoid outputs (binary state per appliance)
-
-## 🎯 Performance
 
 Trained with:
 - **Training data**: 7 consecutive days (June 1-7, 2025)
@@ -109,48 +76,7 @@ Trained with:
 - **Synthetic augmentation**: Balanced dataset with realistic patterns
 - **Metrics**: Binary cross-entropy, accuracy, F1-score
 
-## 📈 Training Modes
 
-The system supports three training modes:
-
-1. **Real Data Only** (`--mode real`): Train on actual sensor data
-2. **Synthetic Data Only** (`--mode synthetic`): Train on generated data
-3. **Augmented** (`--mode augmented`): Combine real + synthetic (recommended)
-
-## 🔧 Hyperparameter Optimization
-
-Run hyperparameter search:
-
-```bash
-python d_seq2point_hyperparameter_optimization.py
-```
-
-Optimizes:
-- Number of filters per layer
-- Kernel sizes
-- Dense layer units
-- Dropout rates
-- Learning rate
-
-## 📝 Configuration
-
-Key parameters in `e_seq2point_training.py`:
-
-```python
-SEQUENCE_LENGTH = 299    # Input window size (seconds)
-NUM_EPOCHS = 50          # Training epochs
-BATCH_SIZE = 512         # Batch size
-LEARNING_RATE = 0.001    # Adam optimizer learning rate
-```
-
-## 🧪 Testing and Evaluation
-
-The testing script provides:
-- Per-appliance F1 scores
-- Confusion matrices
-- Precision/Recall metrics
-- Visual predictions vs ground truth
-- State transition analysis
 
 ## 📦 Data Files
 
@@ -162,23 +88,12 @@ The testing script provides:
 
 These should be generated locally or downloaded separately.
 
-## 🤝 Contributing
 
-Contributions welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
 
 ## 📄 License
 
-This project is provided as-is for educational and research purposes.
+Please cite if you use it!
 
-## 🙏 Acknowledgments
-
-- Seq2Point architecture inspired by NILM research
-- Training data from household energy monitoring systems
-- Built with TensorFlow/Keras
 
 ## 📧 Contact
 
